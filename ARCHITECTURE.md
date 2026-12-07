@@ -97,6 +97,8 @@ It provides:
 - web-search integration,
 - MCP tool integration.
 
+Its published port binds to the address set in `BIND_ADDRESS` (see `docker/.env.example`), not to all interfaces. The reverse proxy runs on a separate host and connects to that address.
+
 Persistent application data is stored under:
 
 ```text

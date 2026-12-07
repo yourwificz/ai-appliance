@@ -5,7 +5,8 @@ services:
     restart: unless-stopped
 
     ports:
-      - "${OPEN_WEBUI_PORT:-3000}:8080"
+      # Never publish on all interfaces; see BIND_ADDRESS in docker/.env.example.
+      - "${BIND_ADDRESS:?Set BIND_ADDRESS in docker/.env}:${OPEN_WEBUI_PORT:-3000}:8080"
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -70,7 +71,8 @@ services:
     restart: unless-stopped
 
     ports:
-      - "${SEARXNG_PORT:-8081}:8080"
+      # For the reverse proxy only; Open WebUI uses the internal Compose network.
+      - "${BIND_ADDRESS:?Set BIND_ADDRESS in docker/.env}:${SEARXNG_PORT:-8081}:8080"
 
     volumes:
       - "${SEARXNG_CONFIG_DIR:-/mnt/ai-data/searxng}:/etc/searxng"
