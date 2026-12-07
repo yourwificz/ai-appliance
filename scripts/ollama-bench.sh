@@ -3,7 +3,8 @@
 set -Eeuo pipefail
 
 MODEL="${1:-gemma4:26b}"
-HOST="${OLLAMA_HOST:-http://127.0.0.1:11434}"
+# Default matches configs/ollama/override.conf; override with OLLAMA_HOST.
+HOST="${OLLAMA_HOST:-http://172.17.0.1:11434}"
 
 NUM_PREDICT="${NUM_PREDICT:-512}"
 NUM_CTX="${NUM_CTX:-4096}"

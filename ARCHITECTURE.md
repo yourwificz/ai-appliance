@@ -73,11 +73,15 @@ It provides:
 - model lifecycle management,
 - HTTP API on port `11434`.
 
+The API has no authentication, so Ollama listens only on the Docker bridge address (`172.17.0.1` by default), not on every interface.
+
 Open WebUI accesses Ollama through:
 
 ```text
 http://host.docker.internal:11434
 ```
+
+`host.docker.internal` resolves to the Docker bridge address through `host-gateway`. Other hosts cannot call the Ollama API directly, and the `ollama` CLI on the VM must set `OLLAMA_HOST=172.17.0.1:11434`.
 
 The current systemd override is documented under:
 
