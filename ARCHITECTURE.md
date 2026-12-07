@@ -119,7 +119,9 @@ Open WebUI communicates with SearXNG over the internal Docker network:
 http://searxng:8080
 ```
 
-The public SearXNG endpoint is exposed separately through the reverse proxy.
+SearXNG is meant for internal use only. Its published port exists for the reverse proxy, which also runs ACME to obtain the Let's Encrypt certificate for the SearXNG hostname.
+
+The proxy route to SearXNG is currently public. Limiting it to internal clients, with only ACME validation reachable from the Internet, is an open item in [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
 Persistent configuration is stored under:
 
