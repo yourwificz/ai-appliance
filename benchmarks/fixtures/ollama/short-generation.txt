@@ -1,0 +1,1 @@
+You are benchmarking local LLM inference. Write exactly 300 words explaining why stable GPU thermals matter for server-side AI inference.
