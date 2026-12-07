@@ -277,10 +277,13 @@ Only directories containing actual project artifacts are created.
 ├── scripts/
 │   ├── ollama-bench.sh
 │   └── storage-bench.sh
+├── AGENTS.md
 ├── ARCHITECTURE.md
+├── CLAUDE.md
 ├── CONTRIBUTING.md
 ├── HARDWARE.md
 ├── LICENSE
+├── PROJECT_STATE.md
 ├── README.md
 └── .gitignore
 ```

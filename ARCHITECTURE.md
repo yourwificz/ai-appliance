@@ -73,11 +73,15 @@ It provides:
 - model lifecycle management,
 - HTTP API on port `11434`.
 
+The API has no authentication, so Ollama listens only on the Docker bridge address (`172.17.0.1` by default), not on every interface.
+
 Open WebUI accesses Ollama through:
 
 ```text
 http://host.docker.internal:11434
 ```
+
+`host.docker.internal` resolves to the Docker bridge address through `host-gateway`. Other hosts cannot call the Ollama API directly, and the `ollama` CLI on the VM must set `OLLAMA_HOST=172.17.0.1:11434`.
 
 The current systemd override is documented under:
 
@@ -97,6 +101,8 @@ It provides:
 - web-search integration,
 - MCP tool integration.
 
+Its published port binds to the address set in `BIND_ADDRESS` (see `docker/.env.example`), not to all interfaces. The reverse proxy runs on a separate host and connects to that address.
+
 Persistent application data is stored under:
 
 ```text
@@ -113,7 +119,9 @@ Open WebUI communicates with SearXNG over the internal Docker network:
 http://searxng:8080
 ```
 
-The public SearXNG endpoint is exposed separately through the reverse proxy.
+SearXNG is meant for internal use only. Its published port exists for the reverse proxy, which also runs ACME to obtain the Let's Encrypt certificate for the SearXNG hostname.
+
+The proxy route to SearXNG is currently public. Limiting it to internal clients, with only ACME validation reachable from the Internet, is an open item in [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
 Persistent configuration is stored under:
 

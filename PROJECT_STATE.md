@@ -1,6 +1,6 @@
-# AI Appliance - Codex handoff
+# AI Appliance - project state
 
-Prepared: 2026-11-05.
+Prepared: 2026-11-05. Last updated: 2026-12-07.
 Repository: https://github.com/yourwificz/ai-appliance
 
 This is a sanitized checkpoint from the project discussion, not a fresh repository
@@ -180,12 +180,43 @@ Original synthetic RAG facts and expected answers (NOT real contract terms):
 
 ## Next work, in small reviewed tasks
 
-### First Codex task: establish this handoff
+### Done: establish this handoff
 
-Inspect the current repository and reconcile these two handoff files with any
-existing agent guidance. Run only offline checks. Report discrepancies and the
-next focused implementation task. No production access, upgrades, benchmark runs,
-large downloads, model changes, or merges in this first task.
+Reviewed at `a535a73` on 2026-12-05 with offline checks only: `bash -n`,
+ShellCheck, `git diff --check`, yamllint, `systemd-analyze verify` against a mock
+unit, and `docker compose config` with `.env.example` placeholders. All passed.
+Nothing ran against the appliance.
+
+Owner decisions on 2026-12-07, implemented in branch `chore/repo-hygiene`:
+
+- Published Compose ports bind to a required `BIND_ADDRESS`. The reverse proxy
+  runs on another host, so the production `.env` must set the VM's internal
+  address before the next redeploy.
+- The Ollama example binds to the Docker bridge (`172.17.0.1`) instead of
+  `0.0.0.0`; the benchmark default follows. Production keeps listening on all
+  interfaces until this is applied in an approved restart, which unloads models.
+- SearXNG is internal-only. The proxy keeps its hostname for ACME certificates.
+- The duplicate `SEARXNG_SECRET` is removed; `CLAUDE.md` imports `AGENTS.md`.
+
+Open items, none verified on the appliance:
+
+- Limit the proxy route to SearXNG to internal clients, keeping only ACME
+  validation reachable from the Internet. This is a proxy change outside Git.
+- `benchmarks/ollama.md` still calls ~78.5 tok/s current, unlike the September
+  results above. Relabel it when the benchmark harness is rebuilt.
+- Google publishes Gemma 4 26B as 26B-A4B, a mixture-of-experts model with about
+  4B active parameters. Confirm the local model with `ollama show gemma4:26b`,
+  then state this beside its throughput.
+- lspci prints a PCI device name, which need not be the retail SSD model. Read
+  `/sys/class/nvme/nvme*/model` on the host (read-only) before editing the docs.
+- Hypothesis: guest `max_hw_sectors_kb=44` matches xen-blkfront without indirect
+  descriptors (11 segments x 4 KiB). The guest kernel's blkfront log line says
+  whether indirect descriptors are enabled.
+- This file publishes Ornith 1.5 results, while commit `e8d1239` removed
+  non-stock model results from `benchmarks/`. Decide which results are public.
+
+Next action: rebuild `scripts/ollama-bench.sh` as a harness that follows the
+benchmark conventions in `AGENTS.md`.
 
 ### Application workstream
 
