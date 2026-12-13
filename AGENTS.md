@@ -81,7 +81,11 @@ From the repository root, when the listed files exist:
 bash -n scripts/ollama-bench.sh
 bash -n scripts/storage-bench.sh
 git diff --check
+python3 -m unittest discover -s tests/ollama-bench
 ```
+
+The unit tests run `scripts/ollama-bench.sh` against a local mock of the Ollama
+API on 127.0.0.1. They are offline tests of the harness, not measurements.
 
 Use ShellCheck and offline fixture/unit tests when available. YAML parsing and
 Compose validation are not deployment tests. Validate Compose only with disposable

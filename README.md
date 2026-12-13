@@ -221,7 +221,7 @@ See:
 - [`benchmarks/ollama.md`](benchmarks/ollama.md)
 - [`benchmarks/storage.md`](benchmarks/storage.md)
 
-Benchmark scripts are kept under [`scripts/`](scripts/).
+Benchmark scripts are kept under [`scripts/`](scripts/). Offline tests for them, which use a mock and no GPU, are under [`tests/`](tests/).
 
 The aim is not to produce synthetic benchmark leaderboards, but to understand how architectural decisions affect the performance of the complete appliance.
 
@@ -264,6 +264,9 @@ Only directories containing actual project artifacts are created.
 ```text
 .
 ├── benchmarks/
+│   ├── fixtures/
+│   │   └── ollama/
+│   │       └── short-generation.txt
 │   ├── ollama.md
 │   └── storage.md
 ├── configs/
@@ -277,6 +280,10 @@ Only directories containing actual project artifacts are created.
 ├── scripts/
 │   ├── ollama-bench.sh
 │   └── storage-bench.sh
+├── tests/
+│   └── ollama-bench/
+│       ├── mock_ollama.py
+│       └── test_ollama_bench.py
 ├── AGENTS.md
 ├── ARCHITECTURE.md
 ├── CLAUDE.md

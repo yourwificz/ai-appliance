@@ -202,8 +202,6 @@ Open items, none verified on the appliance:
 
 - Limit the proxy route to SearXNG to internal clients, keeping only ACME
   validation reachable from the Internet. This is a proxy change outside Git.
-- `benchmarks/ollama.md` still calls ~78.5 tok/s current, unlike the September
-  results above. Relabel it when the benchmark harness is rebuilt.
 - Google publishes Gemma 4 26B as 26B-A4B, a mixture-of-experts model with about
   4B active parameters. Confirm the local model with `ollama show gemma4:26b`,
   then state this beside its throughput.
@@ -215,8 +213,21 @@ Open items, none verified on the appliance:
 - This file publishes Ornith 1.5 results, while commit `e8d1239` removed
   non-stock model results from `benchmarks/`. Decide which results are public.
 
-Next action: rebuild `scripts/ollama-bench.sh` as a harness that follows the
-benchmark conventions in `AGENTS.md`.
+### In review: benchmark harness
+
+Branch `feat/ollama-bench-harness` rebuilds `scripts/ollama-bench.sh` as a
+harness: explicit inference settings, model digest and server version, a
+separate load request when the model is not resident, operator-declared cache
+state checked against `/api/ps`, raw responses and a summary per run directory,
+and failure exit codes. `benchmarks/ollama.md` describes the method and now
+labels the ~78.5 tok/s figures as earlier, not current.
+
+Tested only offline, against a mock API (`tests/ollama-bench/`). It has not run
+against the appliance.
+
+Next action: with approval for target, workload and window, run the harness on
+the appliance for Gemma 4 26B in the `resident` state, and record the Ollama
+server settings in use alongside the results.
 
 ### Application workstream
 
